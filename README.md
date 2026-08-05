@@ -21,7 +21,7 @@ Pipeline de extracción y transformación de datos económicos de la **API del B
 4. *(Opcional)* Configurar variables de entorno para la API Key.
 
 ## 📊 Resultados
-*(Inserta aquí una captura del gráfico de evolución del dólar o tabla de datos procesados)*
+![Dashboard Preview](images/dashboard_preview.png)
 
 ## 🔮 Mejoras futuras
 - Orquestar la ejecución diaria con **Azure Data Factory**.
