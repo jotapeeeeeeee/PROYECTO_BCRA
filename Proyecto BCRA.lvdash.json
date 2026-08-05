@@ -1,0 +1,332 @@
+{
+  "datasets": [
+    {
+      "name": "97239c6f",
+      "displayName": "indicators_variables",
+      "config": {
+        "version": "1.1",
+        "source": "proyecto_bcra.gold.indicators_variables",
+        "dimensions": [
+          {
+            "name": "variable_id",
+            "expr": "source.variable_id",
+            "displayName": "Variable Id"
+          },
+          {
+            "name": "variable_name",
+            "expr": "source.variable_name",
+            "displayName": "Variable Name"
+          },
+          {
+            "name": "value",
+            "expr": "source.value",
+            "displayName": "Value"
+          },
+          {
+            "name": "unit",
+            "expr": "source.unit",
+            "displayName": "Unit"
+          },
+          {
+            "name": "date",
+            "expr": "source.date",
+            "displayName": "Date"
+          },
+          {
+            "name": "categoria",
+            "expr": "source.categoria",
+            "displayName": "Categoria"
+          },
+          {
+            "name": "periodicidad",
+            "expr": "source.periodicidad",
+            "displayName": "Periodicidad"
+          },
+          {
+            "name": "indicator_date",
+            "expr": "source.indicator_date",
+            "displayName": "Indicator Date"
+          },
+          {
+            "name": "data_quality_pass",
+            "expr": "source.data_quality_pass",
+            "displayName": "Data Quality Pass"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "f211b7b6",
+      "displayName": "DashBoard",
+      "layout": [
+        {
+          "widget": {
+            "name": "a567e4ed",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "97239c6f",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Frecuencia por categoría",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "count(*)",
+                  "displayName": "Cantidad de Registros",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "categoria",
+                  "displayName": "Categoría",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "color": {
+                  "fieldName": "categoria",
+                  "displayName": "Categoría",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 7,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "42d13ece",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "97239c6f",
+                  "fields": [
+                    {
+                      "name": "sum(value)",
+                      "expression": "SUM(`value`)"
+                    },
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Movimientos de dinero por categoría",
+                "showTitle": true
+              },
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(value)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Monto Total"
+                },
+                "color": {
+                  "fieldName": "categoria",
+                  "displayName": "Categoría",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "088905ec",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "97239c6f",
+                  "fields": [
+                    {
+                      "name": "sum(value)",
+                      "expression": "SUM(`value`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Distribución de valores",
+                "showTitle": true
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(value)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "ARS",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    }
+                  },
+                  "style": {
+                    "bold": true,
+                    "italic": true,
+                    "fontSize": 60
+                  },
+                  "displayName": "Monto Total (Millones)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 1,
+            "width": 5,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F5F7FA",
+        "dark": "#1A1D23"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#242831"
+      },
+      "fontColor": {
+        "light": "#1F2937",
+        "dark": "#E5E7EB"
+      },
+      "selectionColor": {
+        "light": "#3B82F6",
+        "dark": "#60A5FA"
+      },
+      "visualizationColors": [
+        "#3B82F6",
+        "#10B981",
+        "#F59E0B",
+        "#EF4444",
+        "#8B5CF6",
+        "#EC4899",
+        "#14B8A6",
+        "#F97316",
+        "#6366F1",
+        "#84CC16"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "fontFamily": "Inter",
+      "widgetPadding": 12,
+      "widgetMargin": 8,
+      "widgetCornerRadius": 8,
+      "widgetShadow": 15,
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": 400
+        },
+        "widgetTitle": {
+          "fontFamily": "Inter",
+          "textCase": "TEXT_CASE_UNSPECIFIED",
+          "fontSize": 15,
+          "fontWeight": 600
+        },
+        "widgetDescription": {
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "fieldTitle": {
+          "fontFamily": "Inter",
+          "textCase": "TEXT_CASE_UPPERCASE",
+          "fontSize": 11,
+          "fontWeight": 500
+        },
+        "fieldValue": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": 500
+        }
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
