@@ -1,0 +1,23 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local SQLite / warehouse outputs
+data/*.sqlite
+data/*.db
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Environment & IDE
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
