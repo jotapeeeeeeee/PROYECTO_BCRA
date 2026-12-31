@@ -73,12 +73,12 @@ def fetch_bcra_data(
         raise ValueError("timeout debe estar entre 1 y 120 segundos.")
     safe_url = validate_bcra_url(api_url)
     tls_context = ssl.create_default_context()
-    req = urllib.request.Request(  # noqa: S310
+    req = urllib.request.Request(  # noqa: S310  # nosec B310
         safe_url,
         headers={"Accept": "application/json", "User-Agent": "bcra-medallion-pipeline/1.1"},
         method="GET",
     )
-    with urllib.request.urlopen(req, timeout=timeout, context=tls_context) as resp:  # noqa: S310
+    with urllib.request.urlopen(req, timeout=timeout, context=tls_context) as resp:  # noqa: S310  # nosec B310
         raw_bytes = resp.read(max_bytes + 1)
     if len(raw_bytes) > max_bytes:
         raise ValueError(f"La respuesta del BCRA excede el límite seguro ({max_bytes} bytes).")
