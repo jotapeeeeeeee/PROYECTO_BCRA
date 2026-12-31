@@ -1,0 +1,20 @@
+[project]
+name = "proyecto-bcra-medallion"
+version = "1.1.0"
+description = "BCRA Monetary Statistics Medallion Pipeline (Bronze -> Silver -> Gold) for Databricks & Local SQLite"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B", "UP", "SIM", "PERF", "C4", "PIE", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
